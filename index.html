@@ -118,7 +118,7 @@
   .tiles{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
   @media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:560px){.tiles{grid-template-columns:1fr}}
-  .tile{cursor:pointer;background:#fff;border:1px solid #d7eef7;border-radius:var(--radius);padding:24px;text-align:right;
+  .tile{cursor:pointer;text-align:center !important;background:#fff;border:1px solid #d7eef7;border-radius:var(--radius);padding:24px;text-align:right;
         box-shadow:0 10px 30px rgba(10,61,92,.08);transition:.2s;font-family:'Cairo',sans-serif;color:var(--ink)}
   .tile:hover{transform:translateY(-4px);border-color:var(--aqua);box-shadow:0 16px 36px rgba(14,127,184,.18)}
   .tile .icon{font-size:2.1rem}
@@ -165,7 +165,6 @@
     <h1>كشف تسريب المياه<br>ومعالجته… قبل ما يبقى مشكلة كبيرة</h1>
     <p class="lead" style="margin-top:16px">بريزنتيشن بتشرح هنشتغل إزاي كميديا باير، هنوصل لمين، وإيه المحتوى اللي هينزل عشان نعرّف الناس بـ <span class="placeholder">اسم البراند</span> ونحوّل المتابعين لعملاء بيطلبوا الخدمة.</p>
     <div class="pill-row">
-      <span class="pill">💧 ستارت آب جديد</span>
       <span class="pill">🎯 Awareness ← Trust ← Leads</span>
       <span class="pill">🎬 Video-first</span>
     </div>
@@ -176,17 +175,16 @@
   <div class="wrap">
     <span class="tag">محتويات البريزنتيشن</span>
     <h2>اختار الجزء اللي عايز تشوفه</h2>
-    <p class="lead">كل خانة بتفتحلك تفاصيل الجزء بتاعها.</p>
-    <div class="tiles">
-      <button class="tile" data-go="about"><span class="icon">📍</span><b>نقطة البداية</b><small>إحنا فين دلوقتي، والتحديات</small><span class="go">افتح ←</span></button>
-      <button class="tile" data-go="strategy"><span class="icon">🧭</span><b>الاستراتيجية والجمهور</b><small>3 مراحل، وهنستهدف مين</small><span class="go">افتح ←</span></button>
-      <button class="tile" data-go="funnel"><span class="icon">🔻</span><b>رحلة العميل</b><small>من أول فيديو لحد الحجز</small><span class="go">افتح ←</span></button>
-      <button class="tile hl" data-go="role"><span class="icon">👩‍💼</span><b>دوري كميديا باير</b><small>المنافسين، والتيم، والأفكار الوينر، والميزانية</small><span class="go">افتح ←</span></button>
-      <button class="tile" data-go="videos"><span class="icon">1️⃣</span><b>الشهر الأول</b><small>8 فيديوهات نصايح وحل مشاكل، والهدف متابعين</small><span class="go">افتح ←</span></button>
-      <button class="tile" data-go="pillars"><span class="icon">2️⃣</span><b>الشهر التاني</b><small>فاتورة المية، والتأجيل، والرطوبة، وغلطات السباكة</small><span class="go">افتح ←</span></button>
-      <button class="tile" data-go="month3"><span class="icon">3️⃣</span><b>الشهر التالت</b><small>أفتر كير، وشغل حقيقي، وطلبات</small><span class="go">افتح ←</span></button>
-      <button class="tile" data-go="ads"><span class="icon">💰</span><b>المنصات والميزانية</b><small>التوزيع من مرحلة لمرحلة، والـ KPIs</small><span class="go">افتح ←</span></button>
-      <button class="tile" data-go="plan"><span class="icon">🗓️</span><b>الخطة الزمنية والمطلوب</b><small>ملخص 3 شهور، واللي محتاجينه من البيزنس</small><span class="go">افتح ←</span></button>
+        <div class="tiles">
+      <button class="tile" data-go="about"><span class="icon">📍</span><b>نقطة البداية</b><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="strategy"><span class="icon">🧭</span><b>الاستراتيجية والجمهور</b><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="funnel"><span class="icon">🔻</span><b>رحلة العميل</b><span class="go">افتح ←</span></button>
+      <button class="tile hl" data-go="role"><span class="icon">👩‍💼</span><b>دوري كميديا باير</b><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="videos"><span class="icon">1️⃣</span><b>الشهر الأول</b><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="pillars"><span class="icon">2️⃣</span><b>الشهر التاني</b><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="month3"><span class="icon">3️⃣</span><b>الشهر التالت</b><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="ads"><span class="icon">💰</span><b>المنصات والميزانية</b><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="plan"><span class="icon">🗓️</span><b>الخطة الزمنية والمطلوب</b><span class="go">افتح ←</span></button>
     </div>
   </div>
 </section>
