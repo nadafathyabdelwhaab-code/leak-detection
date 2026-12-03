@@ -77,6 +77,9 @@
   .vid .badge{position:absolute;top:18px;left:18px;background:var(--warn);color:#fff;border-radius:99px;font-size:.75rem;padding:3px 12px;font-weight:700}
   .vid h3{color:var(--navy)}
   .vid .meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .comp-grid{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:760px){.comp-grid{grid-template-columns:1fr}}
   .chip{background:var(--foam);color:var(--blue);border-radius:99px;font-size:.8rem;padding:3px 12px;font-weight:700}
 
   /* pillars */
@@ -115,7 +118,8 @@
   @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   #home.hidden{display:none}
   #menu{min-height:auto;padding-top:60px}
-  .tiles{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+  .tiles{display:grid;gap:18px;grid-template-columns:repeat(5,1fr)}
+  @media(max-width:1100px){.tiles{grid-template-columns:repeat(3,1fr)}}
   @media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:560px){.tiles{grid-template-columns:1fr}}
   .tile{cursor:pointer;text-align:center !important;background:#fff;border:1px solid #d7eef7;border-radius:var(--radius);padding:24px;text-align:right;
@@ -148,6 +152,7 @@
     <a href="#home">الرئيسية</a>
     <a href="#about">نقطة البداية</a>
     <a href="#strategy">الاستراتيجية</a>
+    <a href="#competitors">المنافسين</a>
     <a href="#role">دوري</a>
     <a href="#videos">الشهر 1</a>
     <a href="#pillars">الشهر 2</a>
@@ -179,6 +184,7 @@
       <button class="tile" data-go="about"><span class="icon">📍</span><b>نقطة البداية</b><span class="go">افتح ←</span></button>
       <button class="tile" data-go="strategy"><span class="icon">🧭</span><b>الاستراتيجية والجمهور</b><span class="go">افتح ←</span></button>
       <button class="tile" data-go="funnel"><span class="icon">🔻</span><b>رحلة العميل</b><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="competitors"><span class="icon">🔎</span><b>دراسة المنافسين</b><span class="go">افتح ←</span></button>
       <button class="tile hl" data-go="role"><span class="icon">👩‍💼</span><b>دوري كميديا باير</b><span class="go">افتح ←</span></button>
       <button class="tile" data-go="videos"><span class="icon">1️⃣</span><b>الشهر الأول</b><span class="go">افتح ←</span></button>
       <button class="tile" data-go="pillars"><span class="icon">2️⃣</span><b>الشهر التاني</b><span class="go">افتح ←</span></button>
@@ -350,6 +356,75 @@
   </div>
 </section>
 
+<!-- COMPETITORS -->
+<section id="competitors" class="panel">
+  <div class="wrap">
+    <button class="back" data-go="home">→ رجوع للمحتويات</button>
+    <span class="tag">دراسة المنافسين · الإسكندرية</span>
+    <h2>المنافسين في كشف تسربات المياه</h2>
+    <p class="lead">السوق في إسكندرية فيه شركات متخصصة في كشف التسريب، وشركات صيانة وسباكة، وفنيين مستقلين. وأغلبهم بيقدموا نفس الخدمات تقريبًا: كشف التسريب المخفي بأجهزة من غير تكسير، وتحديد أعطال المواسير، والإصلاح، ومعالجة الرطوبة والعزل.</p>
+
+    <h3 style="margin:10px 0 14px">🏢 أبرز المنافسين</h3>
+    <div class="grid comp-grid">
+      <div class="card"><span class="num">01</span><h3>وادي النيل لكشف تسربات المياه</h3>
+        <ul><li>كشف بدون تكسير بأجهزة صوتية وحرارية</li><li>اختبار ضغط المواسير، وإصلاح وعزل ومعالجة رطوبة</li><li>بتستهدف عملاء في إسكندرية</li></ul>
+        <div class="meta"><span class="chip">Website</span><span class="chip">YouTube</span></div></div>
+      <div class="card"><span class="num">02</span><h3>الخبير EXPERT</h3>
+        <ul><li>كشف إلكتروني بدون تكسير، ومعالجة الرطوبة والرشح</li><li>صيانة وتأسيس شبكات المياه والصرف</li><li>عزل الأسطح والحمامات وحمامات السباحة</li><li>بتنزّل فيديوهات من مواقع شغل حقيقية</li></ul>
+        <div class="meta"><span class="chip">Facebook</span><span class="chip">Instagram</span><span class="chip">TikTok</span><span class="chip">YouTube</span><span class="chip">Website</span></div></div>
+      <div class="card"><span class="num">03</span><h3>ميادة سيرفس</h3>
+        <ul><li>بتعلن إنها بتكشف بالأشعة تحت الحمراء والمسح الجيوفيزيائي</li><li>بتستهدف مناطق زي سموحة والعجمي والمنتزه</li><li>بتعالج الرطوبة والتسريبات</li></ul>
+        <div class="meta"><span class="chip">صفحات خدمات</span><span class="chip">Website</span></div></div>
+      <div class="card"><span class="num">04</span><h3>المركز الفني التخصصي · صيانة دوت نت</h3>
+        <ul><li>كشف التسريبات بالنيتروجين</li><li>كشف مواسير الحمامات والمطابخ، واختبار ضغط شبكات PPR</li><li>معالجة نشع الحوائط والأسقف في مناطق كتير</li></ul>
+        <div class="meta"><span class="chip">Website</span></div></div>
+    </div>
+    <div class="note">ℹ️ مش كل الشركات دي مقرها في إسكندرية، ووجود صفحات ليهم ما يأكدش إنهم مشغّلين إعلانات دلوقتي. هنراجع Meta Ad Library وصفحاتهم عشان نتأكد من الإعلانات والأسعار والعروض.</div>
+
+    <h3 style="margin:40px 0 14px">📱 المنصات اللي بيستخدموها</h3>
+    <div class="grid g3">
+      <div class="card"><h3>Facebook</h3><p>التواصل مع العملاء، وعرض الخدمات والحالات</p></div>
+      <div class="card"><h3>Instagram</h3><p>صور وفيديوهات الأجهزة وأعمال الإصلاح</p></div>
+      <div class="card"><h3>TikTok</h3><p>فيديوهات قصيرة بتشرح بيكتشفوا التسريب إزاي</p></div>
+      <div class="card"><h3>YouTube</h3><p>فيديوهات شرح وحالات شغل حقيقية</p></div>
+      <div class="card"><h3>Google + Website</h3><p>بيوصلوا للي بيدوّر على الخدمة في إسكندرية</p></div>
+      <div class="card"><h3>HomeRun</h3><p>بيوصلوا للعملاء اللي بيدوّروا على مقدمي خدمات</p></div>
+    </div>
+
+    <h3 style="margin:40px 0 14px">🎬 نوع المحتوى عندهم</h3>
+    <div class="grid g4">
+      <div class="card pillar"><h3>المشاكل</h3><ul class="ideas"><li>فاتورة مية عالية من غير سبب</li><li>رطوبة الحوائط والأسقف</li><li>تسريب للجيران</li><li>تسريب الحمامات والمطابخ</li><li>تلف الدهانات والسيراميك</li></ul></div>
+      <div class="card pillar p4"><h3>الأجهزة والتكنولوجيا</h3><ul class="ideas"><li>أجهزة الكشف الصوتي</li><li>الكاميرات الحرارية</li><li>اختبار ضغط المواسير</li><li>الفني وهو بيحدد مكان التسريب</li></ul></div>
+      <div class="card pillar p2"><h3>قبل وبعد</h3><ul class="ideas"><li>مكان التسريب قبل الإصلاح</li><li>تحديد العطل</li><li>خطوات الإصلاح</li><li>النتيجة النهائية</li></ul></div>
+      <div class="card pillar p3"><h3>الخدمات المتكاملة</h3><ul class="ideas"><li>كشف، وتحديد مكان، وإصلاح</li><li>عزل ومعالجة رطوبة</li><li>ضمان حسب شروط كل شركة</li></ul></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:40px">
+      <div class="card" style="border-top:6px solid var(--ok)"><span class="icon">💪</span><h3>نقاط قوتهم</h3>
+        <ul><li>بيركّزوا على فكرة الكشف من غير تكسير</li><li>الأجهزة الحديثة بتثبت إنهم محترفين</li><li>بيقدموا خدمات كتير، مش الكشف بس</li><li>فيديوهات عملية من مواقع الشغل</li><li>بيكلّموا الناس عن مشاكل عندهم فعلًا</li></ul></div>
+      <div class="card" style="border-top:6px solid var(--warn)"><span class="icon">🚀</span><h3>نقاط ضعفهم = فرصتنا</h3>
+        <ul><li>محتوى حقيقي بيشرح الجهاز بيشتغل إزاي</li><li>حالات حقيقية من إسكندرية</li><li>الفرق بين السباكة التقليدية والكشف الإلكتروني</li><li>نبرز إننا بنوصل للعميل بسرعة</li><li>نعرض آراء العملاء وتقييماتهم</li><li>نشرح خطوات الكشف والإصلاح قبل ما العميل يطلب</li><li>عروض واضحة وأسعار شفافة على قد ما نقدر</li></ul></div>
+    </div>
+
+    <h3 style="margin:40px 0 14px">📣 3 رسايل إعلانية مقترحة</h3>
+    <div class="grid g3">
+      <div class="card vid"><span class="badge">Ad 1</span><span class="num">Problem Awareness</span><h3>عندك رطوبة أو فاتورة عالية؟</h3><p>ممكن يكون عندك تسريب مستخبي، وإحنا بنحدد مكانه بأجهزة حديثة من غير تكسير.</p><div class="meta"><span class="chip">نجذب اللي عنده المشكلة</span></div></div>
+      <div class="card vid"><span class="badge">Ad 2</span><span class="num">Technology & Trust</span><h3>مش محتاج تكسّر</h3><p>أجهزة الكشف الحديثة بتحدد مكان العطل بالظبط، من غير ما تكسّر الحمام أو الحيطة.</p><div class="meta"><span class="chip">نبني ثقة</span></div></div>
+      <div class="card vid"><span class="badge">Ad 3</span><span class="num">Real Results</span><h3>شوف بنفسك</h3><p>إزاي بنكتشف التسريب المخفي ونحدد العطل قبل ما نبدأ الإصلاح.</p><div class="meta"><span class="chip">مصداقية وتحويل</span></div></div>
+    </div>
+
+    <h3 style="margin:40px 0 14px">🔑 الكلمات المفتاحية لإعلانات جوجل</h3>
+    <div class="card"><div class="meta" style="margin:0">
+      <span class="chip">كشف تسربات المياه بالإسكندرية</span><span class="chip">كشف تسريب المياه بدون تكسير</span><span class="chip">جهاز كشف تسرب المياه</span><span class="chip">كشف أعطال المواسير</span><span class="chip">كشف تسريب الحمامات</span><span class="chip">كشف تسريب المطابخ</span><span class="chip">معالجة الرطوبة في الحوائط</span><span class="chip">كشف تسريب المياه إلكترونيًا</span><span class="chip">شركات كشف تسربات المياه بالإسكندرية</span>
+    </div></div>
+
+    <div class="card" style="margin-top:40px;background:linear-gradient(135deg,#0e7fb8,#0a3d5c);color:#fff;border:none">
+      <span class="icon">✅</span><h3>التوصية</h3>
+      <p style="color:#d8f3fc">نبني صورة إننا شركة متخصصة في الكشف الإلكتروني عن التسريب وأعطال المواسير، مش شركة سباكة تقليدية. وده بفيديوهات حقيقية للأجهزة وهي شغالة، وقبل وبعد، وآراء العملاء. ومعاهم حملات Meta Ads لسكان إسكندرية، وGoogle Search للناس اللي بتدوّر على الخدمة فعلًا.</p>
+    </div>
+  </div>
+</section>
+
 <!-- MEDIA BUYER ROLE -->
 <section id="role" class="panel">
   <div class="wrap">
@@ -439,7 +514,7 @@
 <footer>Media Buying & Content Proposal · by Nada Ayman · 2026</footer>
 
 <script>
-const ORDER=['about', 'strategy', 'funnel', 'role', 'videos', 'pillars', 'month3', 'ads', 'plan'], TITLES={about:"نقطة البداية",strategy:"الاستراتيجية",funnel:"رحلة العميل",role:"دوري كميديا باير",videos:"الشهر الأول",pillars:"الشهر التاني",month3:"الشهر التالت",ads:"المنصات والميزانية",plan:"الخطة الزمنية"};
+const ORDER=['about', 'strategy', 'funnel', 'competitors', 'role', 'videos', 'pillars', 'month3', 'ads', 'plan'], TITLES={about:"نقطة البداية",strategy:"الاستراتيجية",funnel:"رحلة العميل",competitors:"دراسة المنافسين",role:"دوري كميديا باير",videos:"الشهر الأول",pillars:"الشهر التاني",month3:"الشهر التالت",ads:"المنصات والميزانية",plan:"الخطة الزمنية"};
 ORDER.forEach((id,i)=>{
   const w=document.querySelector('#'+id+' .wrap'), p=document.createElement('div'); p.className='pager';
   p.innerHTML=(i>0?`<button data-go="${ORDER[i-1]}">→ ${TITLES[ORDER[i-1]]}</button>`:'<span></span>')+
