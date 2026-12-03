@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة الميديا باينج والمحتوى | كشف تسريب المياه — by Nada Ayman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#062a3f; --navy:#0a3d5c; --blue:#0e7fb8; --aqua:#22b8e0; --foam:#e8f7fc;
+    --white:#ffffff; --ink:#0b2233; --muted:#5b7486; --warn:#ff7a45; --ok:#19b58a;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Cairo',sans-serif;color:var(--ink);background:var(--foam);line-height:1.8}
+  .en{font-family:'Poppins',sans-serif;direction:ltr;unicode-bidi:isolate}
+
+  /* top bar */
+  .bar{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+       padding:14px 5vw;background:rgba(6,42,63,.82);backdrop-filter:blur(10px);color:#fff}
+  .bar .by{font-family:'Poppins',sans-serif;font-size:.85rem;opacity:.85;letter-spacing:.5px}
+  .bar nav{display:flex;gap:18px;flex-wrap:wrap}
+  .bar nav a{color:#cfefff;text-decoration:none;font-size:.9rem;font-weight:600}
+  .bar nav a:hover{color:#fff}
+  @media(max-width:860px){.bar nav{display:none}}
+
+  section{min-height:100vh;padding:110px 6vw 70px;position:relative}
+  .wrap{max-width:1150px;margin:0 auto}
+  .tag{display:inline-block;background:var(--aqua);color:var(--deep);font-weight:700;border-radius:99px;padding:4px 16px;font-size:.85rem;margin-bottom:14px}
+  h1{font-size:clamp(2.2rem,5.5vw,4.2rem);font-weight:900;line-height:1.3}
+  h2{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:900;line-height:1.35;margin-bottom:10px}
+  h3{font-size:1.25rem;font-weight:700;margin-bottom:6px}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:760px;margin-bottom:34px}
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:0 10px 30px rgba(10,61,92,.08);border:1px solid #d7eef7}
+  .card p,.card li{color:var(--muted)}
+  .card ul{padding-inline-start:20px}
+  .icon{font-size:2rem;margin-bottom:8px;display:block}
+  .num{font-family:'Poppins',sans-serif;font-weight:700;color:var(--blue);font-size:.9rem;letter-spacing:1px}
+
+  /* hero */
+  #hero{background:radial-gradient(circle at 20% 20%,#1290c9 0,#0a3d5c 45%,#062a3f 100%);color:#fff;display:flex;align-items:center;overflow:hidden}
+  #hero .lead{color:#bfe6f5}
+  #hero .pill-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+  #hero .pill{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 18px;font-weight:600}
+  .drop{position:absolute;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:rgba(34,184,224,.18);animation:float 7s ease-in-out infinite}
+  .d1{width:180px;height:180px;left:6%;top:18%}
+  .d2{width:90px;height:90px;left:24%;bottom:14%;animation-delay:1.5s}
+  .d3{width:60px;height:60px;left:14%;top:62%;animation-delay:3s}
+  @keyframes float{0%,100%{translate:0 0}50%{translate:0 -18px}}
+  .placeholder{background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.5);border-radius:12px;padding:2px 12px}
+
+  /* dark section */
+  .dark{background:var(--deep);color:#fff}
+  .dark .lead{color:#a9d6ea}
+  .dark .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);box-shadow:none}
+  .dark .card p,.dark .card li{color:#c4e4f2}
+
+  /* funnel */
+  .funnel{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px}
+  .stage{color:#fff;border-radius:16px;padding:20px 26px;text-align:center}
+  .stage b{display:block;font-size:1.2rem}
+  .stage span{opacity:.9;font-size:.95rem}
+  .s1{background:#22b8e0;width:100%}
+  .s2{background:#0e7fb8;width:84%}
+  .s3{background:#0a5e8c;width:68%}
+  .s4{background:#063f5e;width:52%}
+
+  /* video cards */
+  .vid{position:relative;overflow:hidden}
+  .vid .badge{position:absolute;top:18px;left:18px;background:var(--warn);color:#fff;border-radius:99px;font-size:.75rem;padding:3px 12px;font-weight:700}
+  .vid h3{color:var(--navy)}
+  .vid .meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .chip{background:var(--foam);color:var(--blue);border-radius:99px;font-size:.8rem;padding:3px 12px;font-weight:700}
+
+  /* pillars */
+  .pillar{border-top:6px solid var(--aqua)}
+  .pillar.p2{border-color:var(--ok)}
+  .pillar.p3{border-color:var(--warn)}
+  .pillar.p4{border-color:var(--blue)}
+  .ideas{margin-top:12px;list-style:none;padding:0 !important}
+  .ideas li{padding:7px 0;border-bottom:1px dashed #d7eef7}
+  .ideas li:last-child{border:none}
+
+  /* table */
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 30px rgba(10,61,92,.08)}
+  th,td{padding:14px 16px;text-align:right;border-bottom:1px solid #e3f2f8;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:700}
+  td{color:var(--muted)}
+  td:first-child{color:var(--ink);font-weight:700}
+  .tbl-wrap{overflow-x:auto;border-radius:var(--radius)}
+
+  /* timeline */
+  .timeline{position:relative;padding-inline-start:34px}
+  .timeline::before{content:"";position:absolute;inset-inline-start:10px;top:0;bottom:0;width:4px;background:linear-gradient(var(--aqua),var(--blue));border-radius:4px}
+  .step{position:relative;margin-bottom:22px}
+  .step::before{content:"";position:absolute;inset-inline-start:-31px;top:26px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
+
+  .kpi{text-align:center}
+  .kpi .big{font-family:'Poppins',sans-serif;font-size:1.6rem;font-weight:700;color:var(--blue)}
+  .dark .kpi .big{color:var(--aqua)}
+
+  .note{background:#fff7f2;border:1px solid #ffd6c2;color:#9a4a22;border-radius:16px;padding:14px 18px;margin-top:22px;font-size:.95rem}
+
+  footer{background:var(--deep);color:#a9d6ea;text-align:center;padding:30px;font-family:'Poppins',sans-serif;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="by">by Nada Ayman · Media Buyer</div>
+  <nav>
+    <a href="#about">احنا مين</a>
+    <a href="#strategy">الاستراتيجية</a>
+    <a href="#funnel">الفانل</a>
+    <a href="#videos">فيديوهات البداية</a>
+    <a href="#pillars">المحتوى</a>
+    <a href="#ads">الإعلانات</a>
+    <a href="#plan">الخطة الزمنية</a>
+  </nav>
+</header>
+
+<!-- 1. HERO -->
+<section id="hero">
+  <div class="drop d1"></div><div class="drop d2"></div><div class="drop d3"></div>
+  <div class="wrap" style="position:relative">
+    <span class="tag">Media Buying & Content Proposal</span>
+    <h1>كشف تسريب المياه<br>ومعالجته… قبل ما يبقى مشكلة كبيرة</h1>
+    <p class="lead" style="margin-top:16px">بريزنتيشن بتشرح هنشتغل إزاي كميديا باير، هنوصل لمين، وإيه المحتوى اللي هينزل عشان نعرّف الناس بـ <span class="placeholder">اسم البراند</span> ونحوّل المتابعين لعملاء بيطلبوا الخدمة.</p>
+    <div class="pill-row">
+      <span class="pill">💧 ستارت آب جديد</span>
+      <span class="pill">🎯 Awareness ← Trust ← Leads</span>
+      <span class="pill">🎬 Video-first</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ABOUT / CHALLENGE -->
+<section id="about">
+  <div class="wrap">
+    <span class="tag">01 · نقطة البداية</span>
+    <h2>إحنا فين دلوقتي؟</h2>
+    <p class="lead">البيزنس جديد، والناس لسه ما تعرفناش. ومشكلة تسريب المياه أغلب الناس ما بتاخدش بالها منها غير لما الضرر يبان. يعني شغلنا مش بس إعلان… شغلنا <b>توعية + ثقة + سرعة وصول</b>.</p>
+    <div class="grid g3">
+      <div class="card"><span class="icon">👀</span><h3>صفر وعي بالبراند</h3><p>محتاجين الناس تشوفنا بسهولة وتفتكرنا أول ما يحصل عندها تسريب.</p></div>
+      <div class="card"><span class="icon">🤝</span><h3>خدمة محتاجة ثقة</h3><p>العميل هيدخّلنا بيته — لازم يشوف شغلنا الحقيقي والفريق والأجهزة قبل ما يتصل.</p></div>
+      <div class="card"><span class="icon">⏱️</span><h3>قرار وقت الأزمة</h3><p>اللي عنده تسريب دلوقتي بيدوّر بسرعة — لازم نكون موجودين في البحث والرسائل بنرد فورًا.</p></div>
+    </div>
+    <div class="note">✏️ هنحدّث الجزء ده بتفاصيل البيزنس (الاسم، المنطقة، الخدمات، الأجهزة المستخدمة، الأسعار/العروض) أول ما توصل.</div>
+  </div>
+</section>
+
+<!-- 3. STRATEGY -->
+<section id="strategy" class="dark">
+  <div class="wrap">
+    <span class="tag">02 · الاستراتيجية</span>
+    <h2>هنشتغل إزاي كميديا باير؟</h2>
+    <p class="lead">هنمشي على 3 مراحل: الأول الناس تعرفنا، بعدين تثق فينا من خلال المحتوى التعليمي، وبعدين نصطاد اللي محتاج الخدمة فعلًا ونحوّله لطلب.</p>
+    <div class="grid g3">
+      <div class="card"><span class="num">PHASE 1</span><h3>الوعي · Awareness</h3><p>نشر فيديوهات البداية (إحنا مين، خدماتنا، المشاكل وحلها) على أوسع جمهور في منطقتنا بتكلفة مشاهدة قليلة.</p></div>
+      <div class="card"><span class="num">PHASE 2</span><h3>الثقة · Engagement</h3><p>نصايح تقنية، أخطاء شائعة، قبل/بعد، شغل حقيقي من مواقع العملاء — ونبني جمهور مهتم نعيد استهدافه.</p></div>
+      <div class="card"><span class="num">PHASE 3</span><h3>التحويل · Leads</h3><p>إعلانات رسائل واتساب/ماسنجر وفورم حجز معاينة + ريتارجتنج لكل اللي اتفاعل أو شاف الفيديوهات.</p></div>
+    </div>
+
+    <h3 style="margin-top:40px;margin-bottom:14px">🎯 هنستهدف مين؟</h3>
+    <div class="grid g4">
+      <div class="card"><h3>🏠 أصحاب الشقق والفيلات</h3><p>ملاك وسكان، خصوصًا المباني القديمة والشقق اللي بتتشطّب أو بتتجدد.</p></div>
+      <div class="card"><h3>🏢 اتحادات الملاك والكمبوندات</h3><p>مسؤولي العمارات وإدارات الكمبوندات — عقود صيانة دورية.</p></div>
+      <div class="card"><h3>🍽️ المحلات والمطاعم</h3><p>كافيهات، مطاعم، عيادات… أي مكان التسريب فيه بيوقف الشغل.</p></div>
+      <div class="card"><h3>🔨 المقاولين وشركات التشطيب</h3><p>شراكات: يحوّلوا لنا الحالات قبل وبعد التشطيب.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FUNNEL -->
+<section id="funnel">
+  <div class="wrap">
+    <span class="tag">03 · الفانل</span>
+    <h2>رحلة العميل من أول فيديو لحد المكالمة</h2>
+    <p class="lead">كل نوع محتوى ليه دور في الرحلة، وكل مرحلة ليها إعلان وهدف مختلف.</p>
+    <div class="funnel">
+      <div class="stage s1"><b>بيشوفنا</b><span>فيديوهات التعريف + الخدمات · هدف: Reach / Video Views</span></div>
+      <div class="stage s2"><b>بيتعلم ويهتم</b><span>نصايح، أخطاء شائعة، أضرار التأخير · هدف: Engagement / ThruPlay</span></div>
+      <div class="stage s3"><b>بيثق</b><span>شغل حقيقي، قبل/بعد، آراء عملاء · Retargeting</span></div>
+      <div class="stage s4"><b>بيتصل ويحجز</b><span>رسائل واتساب / مكالمة / فورم · هدف: Leads</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. LAUNCH VIDEOS -->
+<section id="videos" class="dark">
+  <div class="wrap">
+    <span class="tag">04 · فيديوهات البداية</span>
+    <h2>أول 3 فيديوهات — الأساس اللي هنبني عليه</h2>
+    <p class="lead">دول أول حاجة هتنزل وعليهم أكبر جزء من ميزانية الشهر الأول، عشان الناس تشوفنا وتفهم إحنا بنعمل إيه.</p>
+    <div class="grid g3">
+      <div class="card vid"><span class="badge">Video 1</span><span class="icon">👋</span><h3 style="color:#fff">إحنا مين؟</h3>
+        <div class="meta"><span class="chip">Awareness</span><span class="chip">45–60 ثانية</span></div>
+        <p>تعريف بالفريق والفكرة: ليه بدأنا، بنشتغل إزاي، الأجهزة الحديثة، ووعدنا للعميل. وجوه حقيقية من الفريق = ثقة.</p></div>
+      <div class="card vid"><span class="badge">Video 2</span><span class="icon">🧰</span><h3 style="color:#fff">بنقدّم إيه؟</h3>
+        <div class="meta"><span class="chip">Services</span><span class="chip">60 ثانية</span></div>
+        <p>كل خدماتنا في فيديو واحد: الكشف، تحديد مكان التسريب بدقة، الإصلاح، والمتابعة — مع لقطات من الشغل الفعلي.</p></div>
+      <div class="card vid"><span class="badge">Video 3</span><span class="icon">🔍</span><h3 style="color:#fff">المشكلة وحلها</h3>
+        <div class="meta"><span class="chip">Problem → Solution</span><span class="chip">45 ثانية</span></div>
+        <p>علامات التسريب اللي الناس بتشوفها (رطوبة، بقع، فاتورة عالية) ← إزاي بنكتشفها ← إزاي بنحلّها. قصة كاملة في دقيقة.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CONTENT PILLARS -->
+<section id="pillars">
+  <div class="wrap">
+    <span class="tag">05 · المحتوى المستمر</span>
+    <h2>الفيديوهات اللي هتخلّي الناس تلاقينا بسهولة</h2>
+    <p class="lead">ده أهم جزء في البداية: محتوى مفيد بجد يتشاف ويتشير ويتحفظ — فيبني وعي وثقة من غير ما يبان إعلان.</p>
+    <div class="grid g2">
+      <div class="card pillar"><span class="icon">💡</span><h3>نصايح تقنية · تجنّب الأخطاء</h3><p>محتوى تعليمي قصير بيحل مشاكل الناس قبل ما تحصل.</p>
+        <ul class="ideas">
+          <li>إزاي تعرف إن عندك تسريب من عداد المياه في دقيقتين</li>
+          <li>أخطاء في التشطيب بتسبب تسريب بعد سنة</li>
+          <li>ليه ما ينفعش تكسّر الحيطة قبل ما تكشف</li>
+          <li>علامات في الحمام والمطبخ ما تتجاهلهاش</li>
+        </ul></div>
+      <div class="card pillar p2"><span class="icon">🛡️</span><h3>الأفتر كير · إزاي ما يحصلش تاني</h3><p>بنكمّل مع العميل بعد الإصلاح وبنعلّم الناس الصيانة الوقائية.</p>
+        <ul class="ideas">
+          <li>تعمل إيه أول 48 ساعة بعد الإصلاح</li>
+          <li>صيانة دورية كل كام شهر؟ وإيه اللي يتشيّك</li>
+          <li>تحمي مواسيرك إزاي في الشتا والصيف</li>
+          <li>Checklist قبل ما تستلم شقة جديدة</li>
+        </ul></div>
+      <div class="card pillar p3"><span class="icon">⚠️</span><h3>أضرار التأجيل</h3><p>محتوى بيخلّي الناس تاخد خطوة دلوقتي مش بعدين.</p>
+        <ul class="ideas">
+          <li>تسريب صغير = كام لتر ضايع في الشهر؟</li>
+          <li>من بقعة رطوبة لتلف حديد الخرسانة</li>
+          <li>الرطوبة والعفن وتأثيرهم على صحة البيت</li>
+          <li>مشكلة الجيران تحتك — ومين يتحمّل؟</li>
+        </ul></div>
+      <div class="card pillar p4"><span class="icon">🎥</span><h3>شغل حقيقي · Proof</h3><p>أقوى محتوى بيحوّل: الناس تشوفنا بنشتغل فعلًا.</p>
+        <ul class="ideas">
+          <li>قبل / بعد من مواقع العملاء</li>
+          <li>"تعالى معانا معاينة" — يوم في الشغل</li>
+          <li>الجهاز ده بيكتشف التسريب إزاي؟</li>
+          <li>رأي العميل بعد الشغل (UGC)</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ADS & PLATFORMS -->
+<section id="ads" class="dark">
+  <div class="wrap">
+    <span class="tag">06 · الإعلانات</span>
+    <h2>المنصات وتقسيم الميزانية</h2>
+    <p class="lead">تقسيم مبدئي هنعدّله حسب الأداء كل أسبوع — الأرقام النهائية بعد ما نتفق على الميزانية.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>المنصة</th><th>الدور</th><th>نوع الحملة</th><th>من الميزانية</th></tr>
+      <tr><td>Facebook & Instagram</td><td>الوعي + الرسائل + الريتارجتنج</td><td>Video Views · Engagement · Messages (WhatsApp) · Leads</td><td class="en">≈ 60%</td></tr>
+      <tr><td>TikTok</td><td>انتشار سريع للنصايح والقبل/بعد</td><td>Video Views · Community Interaction</td><td class="en">≈ 20%</td></tr>
+      <tr><td>Google (Search & Maps)</td><td>اللي بيدوّر دلوقتي على حل</td><td>Search Ads + Google Business Profile</td><td class="en">≈ 20%</td></tr>
+    </table>
+    </div>
+
+    <h3 style="margin-top:40px;margin-bottom:14px">📊 هنقيس النجاح بإيه؟</h3>
+    <div class="grid g4">
+      <div class="card kpi"><div class="big en">CPM · Reach</div><p>وصلنا لكام واحد في منطقتنا وبكام</p></div>
+      <div class="card kpi"><div class="big en">ThruPlay</div><p>مين كمّل الفيديو — دول جمهور الريتارجتنج</p></div>
+      <div class="card kpi"><div class="big en">Cost / Lead</div><p>تكلفة الرسالة أو المكالمة الواحدة</p></div>
+      <div class="card kpi"><div class="big en">Booking Rate</div><p>كام رسالة اتحوّلت لمعاينة فعلية</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. TIMELINE -->
+<section id="plan">
+  <div class="wrap">
+    <span class="tag">07 · الخطة الزمنية</span>
+    <h2>أول 3 شهور</h2>
+    <p class="lead">بنبدأ بالأساس وبعدين نزوّد المحتوى ونركّز على التحويل.</p>
+    <div class="timeline">
+      <div class="step card"><span class="num">MONTH 1 · Launch</span><h3>إطلاق وتعريف</h3>
+        <p>تجهيز الصفحات وجوجل بيزنس · نزول الـ 3 فيديوهات الأساسية · أول حملات Awareness · بداية النصايح التقنية (2 في الأسبوع).</p></div>
+      <div class="step card"><span class="num">MONTH 2 · Trust</span><h3>بناء الثقة</h3>
+        <p>نصايح + أضرار التأجيل + أول قبل/بعد من شغل حقيقي · فتح حملات الرسائل · ريتارجتنج لمشاهدين الفيديوهات.</p></div>
+      <div class="step card"><span class="num">MONTH 3 · Scale</span><h3>تحويل وتكبير</h3>
+        <p>تركيز على Leads · محتوى الأفتر كير وآراء العملاء · نزوّد الميزانية على أحسن إعلانات · عرض لعقود الصيانة الدورية.</p></div>
+    </div>
+
+    <h3 style="margin-top:40px;margin-bottom:14px">📋 محتاجين من البيزنس</h3>
+    <div class="grid g3">
+      <div class="card"><p>✅ الاسم واللوجو والهوية والألوان</p><p>✅ المناطق اللي بنخدّمها</p></div>
+      <div class="card"><p>✅ قائمة الخدمات والأجهزة المستخدمة</p><p>✅ الأسعار أو عروض الافتتاح</p></div>
+      <div class="card"><p>✅ أرقام التواصل وواتساب البيزنس</p><p>✅ إذن تصوير في مواقع الشغل</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>Media Buying & Content Proposal · by Nada Ayman · 2026</footer>
+</body>
+</html>
