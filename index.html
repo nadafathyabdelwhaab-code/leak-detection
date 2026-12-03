@@ -108,24 +108,55 @@
 
   .note{background:#fff7f2;border:1px solid #ffd6c2;color:#9a4a22;border-radius:16px;padding:14px 18px;margin-top:22px;font-size:.95rem}
 
+
+  /* panels / tabs */
+  .panel{display:none;animation:fade .35s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  #home.hidden{display:none}
+  #menu{min-height:auto;padding-top:60px}
+  .tiles{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+  @media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.tiles{grid-template-columns:1fr}}
+  .tile{cursor:pointer;background:#fff;border:1px solid #d7eef7;border-radius:var(--radius);padding:24px;text-align:right;
+        box-shadow:0 10px 30px rgba(10,61,92,.08);transition:.2s;font-family:'Cairo',sans-serif;color:var(--ink)}
+  .tile:hover{transform:translateY(-4px);border-color:var(--aqua);box-shadow:0 16px 36px rgba(14,127,184,.18)}
+  .tile .icon{font-size:2.1rem}
+  .tile b{display:block;font-size:1.15rem;margin:4px 0}
+  .tile small{color:var(--muted);font-size:.92rem;line-height:1.6;display:block}
+  .tile .go{display:inline-block;margin-top:10px;color:var(--blue);font-weight:700;font-size:.9rem}
+  .tile.hl{background:linear-gradient(135deg,#0e7fb8,#0a3d5c);color:#fff;border:none}
+  .tile.hl small{color:#cdeefa}.tile.hl .go{color:#8fe3fb}
+  .back{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border:none;border-radius:99px;
+        padding:8px 18px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;margin-bottom:22px}
+  .dark .back{background:var(--aqua);color:var(--deep)}
+  .pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;flex-wrap:wrap}
+  .pager button{background:transparent;border:2px solid var(--blue);color:var(--blue);border-radius:99px;padding:8px 20px;
+        font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer}
+  .dark .pager button{border-color:var(--aqua);color:var(--aqua)}
+  .bar nav a.on{color:#fff;border-bottom:2px solid var(--aqua)}
+  .bar .by{cursor:pointer}
+
   footer{background:var(--deep);color:#a9d6ea;text-align:center;padding:30px;font-family:'Cairo',sans-serif;font-size:.9rem}
 </style>
 </head>
 <body>
 
 <header class="bar">
-  <div class="by">by Nada Ayman · Media Buyer</div>
+  <div class="by" onclick="location.hash='home'">by Nada Ayman · Media Buyer</div>
   <nav>
-    <a href="#about">احنا مين</a>
+    <a href="#home">الرئيسية</a>
+    <a href="#about">نقطة البداية</a>
     <a href="#strategy">الاستراتيجية</a>
-    <a href="#funnel">الفانل</a>
-    <a href="#videos">الشهر الأول</a>
-    <a href="#pillars">الشهر التاني</a>
-    <a href="#ads">الإعلانات</a>
-    <a href="#plan">الخطة الزمنية</a>
+    <a href="#role">دوري</a>
+    <a href="#videos">الشهر 1</a>
+    <a href="#pillars">الشهر 2</a>
+    <a href="#month3">الشهر 3</a>
+    <a href="#ads">الميزانية</a>
   </nav>
 </header>
 
+<div id="home">
 <!-- 1. HERO -->
 <section id="hero">
   <div class="drop d1"></div><div class="drop d2"></div><div class="drop d3"></div>
@@ -141,10 +172,31 @@
   </div>
 </section>
 
-<!-- 2. ABOUT / CHALLENGE -->
-<section id="about">
+<section id="menu">
   <div class="wrap">
-    <span class="tag">01 · نقطة البداية</span>
+    <span class="tag">محتويات البريزنتيشن</span>
+    <h2>اختار الجزء اللي عايز تشوفه</h2>
+    <p class="lead">كل خانة بتفتحلك تفاصيل الجزء بتاعها.</p>
+    <div class="tiles">
+      <button class="tile" data-go="about"><span class="icon">📍</span><b>نقطة البداية</b><small>إحنا فين دلوقتي، والتحديات</small><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="strategy"><span class="icon">🧭</span><b>الاستراتيجية والجمهور</b><small>3 مراحل، وهنستهدف مين</small><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="funnel"><span class="icon">🔻</span><b>رحلة العميل</b><small>من أول فيديو لحد الحجز</small><span class="go">افتح ←</span></button>
+      <button class="tile hl" data-go="role"><span class="icon">👩‍💼</span><b>دوري كميديا باير</b><small>المنافسين، والتيم، والأفكار الوينر، والميزانية</small><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="videos"><span class="icon">1️⃣</span><b>الشهر الأول</b><small>8 فيديوهات نصايح وحل مشاكل، والهدف متابعين</small><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="pillars"><span class="icon">2️⃣</span><b>الشهر التاني</b><small>فاتورة المية، والتأجيل، والرطوبة، وغلطات السباكة</small><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="month3"><span class="icon">3️⃣</span><b>الشهر التالت</b><small>أفتر كير، وشغل حقيقي، وطلبات</small><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="ads"><span class="icon">💰</span><b>المنصات والميزانية</b><small>التوزيع من مرحلة لمرحلة، والـ KPIs</small><span class="go">افتح ←</span></button>
+      <button class="tile" data-go="plan"><span class="icon">🗓️</span><b>الخطة الزمنية والمطلوب</b><small>ملخص 3 شهور، واللي محتاجينه من البيزنس</small><span class="go">افتح ←</span></button>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- 2. ABOUT / CHALLENGE -->
+<section id="about" class="panel">
+  <div class="wrap">
+    <button class="back" data-go="home">→ رجوع للمحتويات</button>
+    <span class="tag">نقطة البداية</span>
     <h2>إحنا فين دلوقتي؟</h2>
     <p class="lead">البيزنس جديد، والناس لسه ما تعرفناش. ومشكلة تسريب المياه أغلب الناس ما بتاخدش بالها منها غير لما الضرر يبان. يعني شغلنا مش بس إعلان… شغلنا <b>توعية + ثقة + سرعة وصول</b>.</p>
     <div class="grid g3">
@@ -157,9 +209,10 @@
 </section>
 
 <!-- 3. STRATEGY -->
-<section id="strategy" class="dark">
+<section id="strategy" class="panel dark">
   <div class="wrap">
-    <span class="tag">02 · الاستراتيجية</span>
+    <button class="back" data-go="home">→ رجوع للمحتويات</button>
+    <span class="tag">الاستراتيجية</span>
     <h2>هنشتغل إزاي كميديا باير؟</h2>
     <p class="lead">هنمشي على 3 مراحل: الأول الناس تتابعنا عشان بنقدّم نصايح وبنحل مشاكل، بعدين ندخل في مشاكل بعينها ونبني ثقة، وبعدين نحوّل المتابعين لطلبات.</p>
     <div class="grid g3">
@@ -179,9 +232,10 @@
 </section>
 
 <!-- 4. FUNNEL -->
-<section id="funnel">
+<section id="funnel" class="panel">
   <div class="wrap">
-    <span class="tag">03 · الفانل</span>
+    <button class="back" data-go="home">→ رجوع للمحتويات</button>
+    <span class="tag">الفانل</span>
     <h2>رحلة العميل من أول فيديو لحد المكالمة</h2>
     <p class="lead">كل نوع محتوى ليه دور في الرحلة، وكل مرحلة ليها إعلان وهدف مختلف.</p>
     <div class="funnel">
@@ -194,9 +248,10 @@
 </section>
 
 <!-- 5. MONTH 1 -->
-<section id="videos" class="dark">
+<section id="videos" class="panel dark">
   <div class="wrap">
-    <span class="tag">04 · الشهر الأول · Follow Us</span>
+    <button class="back" data-go="home">→ رجوع للمحتويات</button>
+    <span class="tag">الشهر الأول · Follow Us</span>
     <h2>8 فيديوهات هدفها إن الناس تتابعنا</h2>
     <p class="lead">أول شهر مش هنبيع. هنقدّم نصايح وحلول بجد، عشان اللي يشوف الفيديو يقول «الصفحة دي مفيدة» ويتابعنا. ولما المشكلة تحصل عنده هيكون عارفنا خلاص.</p>
     <div class="grid g4">
@@ -230,9 +285,10 @@
 </section>
 
 <!-- 6. MONTH 2 -->
-<section id="pillars">
+<section id="pillars" class="panel">
   <div class="wrap">
-    <span class="tag">05 · الشهر التاني · Deep Dive</span>
+    <button class="back" data-go="home">→ رجوع للمحتويات</button>
+    <span class="tag">الشهر التاني · Deep Dive</span>
     <h2>نتكلم في مشاكل بعينها، كل فيديو عن موضوع</h2>
     <p class="lead">لما يبقى عندنا جمهور بيتابع، ندخل في مواضيع محددة الناس بتعاني منها فعلًا. كل فيديو بيشرح المشكلة وسببها وتتعامل معاها إزاي، وإمتى لازم تجيب متخصص.</p>
     <div class="grid g2">
@@ -277,10 +333,54 @@
   </div>
 </section>
 
-<!-- 7. ADS & PLATFORMS -->
-<section id="ads" class="dark">
+<!-- MONTH 3 -->
+<section id="month3" class="panel dark">
   <div class="wrap">
-    <span class="tag">06 · الإعلانات</span>
+    <button class="back" data-go="home">→ رجوع للمحتويات</button>
+    <span class="tag">الشهر التالت · Leads</span>
+    <h2>نحوّل المتابعين لعملاء</h2>
+    <p class="lead">دلوقتي بقى عندنا جمهور بيتابعنا وواثق فينا. الشهر ده بنكمّل المحتوى المفيد، ونزوّد عليه المحتوى اللي بيقنع الناس تطلب الخدمة.</p>
+    <div class="grid g3">
+      <div class="card pillar p2"><span class="icon">🛡️</span><h3 style="color:#fff">الأفتر كير</h3>
+        <ul class="ideas"><li>تعمل إيه أول 48 ساعة بعد الإصلاح</li><li>إزاي ما يحصلش تاني: صيانة دورية وتشيّك على إيه</li></ul></div>
+      <div class="card pillar p4"><span class="icon">🎥</span><h3 style="color:#fff">شغل حقيقي</h3>
+        <ul class="ideas"><li>قبل وبعد من مواقع العملاء</li><li>«تعالى معانا معاينة»: يوم في الشغل</li></ul></div>
+      <div class="card pillar p3"><span class="icon">⭐</span><h3 style="color:#fff">آراء العملاء والعروض</h3>
+        <ul class="ideas"><li>العميل بيحكي تجربته بعد الشغل (UGC)</li><li>عرض معاينة أو عقد صيانة دورية</li></ul></div>
+    </div>
+    <div class="note">🎯 <b>هدف الإعلانات في الشهر ده:</b> Leads (رسائل واتساب، مكالمات، فورم حجز)، مع زيادة الميزانية على الإعلانات اللي جابت أحسن نتيجة.</div>
+  </div>
+</section>
+
+<!-- MEDIA BUYER ROLE -->
+<section id="role" class="panel">
+  <div class="wrap">
+    <button class="back" data-go="home">→ رجوع للمحتويات</button>
+    <span class="tag">دوري كميديا باير</span>
+    <h2>أنا هعمل إيه؟</h2>
+    <p class="lead">مش بس هشغّل إعلانات. هتابع السوق والأرقام والتيم كل أسبوع، عشان كل جنيه في الميزانية يروح للحاجة اللي بتجيب نتيجة.</p>
+    <div class="grid g2">
+      <div class="card"><span class="icon">🔎</span><h3>متابعة المنافسين</h3>
+        <ul><li>أتابع صفحات وإعلانات المنافسين (Meta Ad Library وجوجل)</li><li>أحدد نقاط قوتهم ونقاط ضعفهم: المحتوى، العروض، الأسعار، سرعة الرد</li><li>أطلّع الفرص اللي هم سايبينها ونشتغل عليها</li></ul></div>
+      <div class="card"><span class="icon">🤝</span><h3>المتابعة مع التيم</h3>
+        <ul><li>اجتماع أسبوعي مع تيم المحتوى والتصوير</li><li>أقول الفيديوهات محتاجة إيه عشان تحقق نتيجة أحسن: الهوك، الطول، الـ CTA</li><li>أتابع مع اللي بيرد على الرسايل: سرعة الرد ونسبة الحجز</li></ul></div>
+      <div class="card"><span class="icon">🏆</span><h3>الأفكار الوينر</h3>
+        <ul><li>أختبر كذا فكرة وكذا هوك على نفس الجمهور (A/B Testing)</li><li>أحدد الأفكار الوينر من الأرقام: View Rate، ThruPlay، تكلفة المتابع، تكلفة الرسالة</li><li>نعمل نسخ أكتر من الوينر، ونوقف اللي مش جايب نتيجة</li></ul></div>
+      <div class="card"><span class="icon">💰</span><h3>توزيع الميزانية</h3>
+        <ul><li>البداية بتركيز على الـ Awareness والمتابعة</li><li>كل شهر بنقل جزء أكبر للمرحلة اللي بعدها: Engagement وبعدها Leads</li><li>بزوّد الميزانية على الإعلانات الوينر بالتدريج، من غير ما أبوّظ الأداء</li></ul></div>
+      <div class="card"><span class="icon">📊</span><h3>التقارير</h3>
+        <ul><li>تقرير أسبوعي مختصر: إيه اللي اشتغل، وإيه اللي اتوقف، وإيه الخطوة الجاية</li><li>تقرير شهري بالنتايج مقارنة بالأهداف</li></ul></div>
+      <div class="card"><span class="icon">🎯</span><h3>الاستهداف والجماهير</h3>
+        <ul><li>استهداف جغرافي للمناطق اللي بنخدمها</li><li>جماهير ريتارجتنج: اللي شاف الفيديوهات أو اتفاعل أو بعت رسالة</li><li>Lookalike من المتابعين والعملاء</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ADS & PLATFORMS -->
+<section id="ads" class="panel dark">
+  <div class="wrap">
+    <button class="back" data-go="home">→ رجوع للمحتويات</button>
+    <span class="tag">الإعلانات</span>
     <h2>المنصات وتقسيم الميزانية</h2>
     <p class="lead">تقسيم مبدئي هنعدّله حسب الأداء كل أسبوع — الأرقام النهائية بعد ما نتفق على الميزانية.</p>
     <div class="tbl-wrap">
@@ -289,6 +389,17 @@
       <tr><td>Facebook & Instagram</td><td>الوعي + الرسائل + الريتارجتنج</td><td>Video Views · Engagement · Messages (WhatsApp) · Leads</td><td class="en">≈ 60%</td></tr>
       <tr><td>TikTok</td><td>انتشار سريع للنصايح والقبل/بعد</td><td>Video Views · Community Interaction</td><td class="en">≈ 20%</td></tr>
       <tr><td>Google (Search & Maps)</td><td>اللي بيدوّر دلوقتي على حل</td><td>Search Ads + Google Business Profile</td><td class="en">≈ 20%</td></tr>
+    </table>
+    </div>
+
+    
+    <h3 style="margin-top:40px;margin-bottom:14px">🔄 الميزانية بتتنقل إزاي من مرحلة للتانية</h3>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>الشهر</th><th>Awareness / Follow</th><th>Engagement / Retargeting</th><th>Leads</th></tr>
+      <tr><td>الشهر الأول</td><td class="en">≈ 75%</td><td class="en">≈ 25%</td><td class="en">—</td></tr>
+      <tr><td>الشهر التاني</td><td class="en">≈ 40%</td><td class="en">≈ 40%</td><td class="en">≈ 20%</td></tr>
+      <tr><td>الشهر التالت</td><td class="en">≈ 20%</td><td class="en">≈ 30%</td><td class="en">≈ 50%</td></tr>
     </table>
     </div>
 
@@ -303,9 +414,10 @@
 </section>
 
 <!-- 8. TIMELINE -->
-<section id="plan">
+<section id="plan" class="panel">
   <div class="wrap">
-    <span class="tag">07 · الخطة الزمنية</span>
+    <button class="back" data-go="home">→ رجوع للمحتويات</button>
+    <span class="tag">الخطة الزمنية</span>
     <h2>أول 3 شهور</h2>
     <p class="lead">بنبدأ بالأساس وبعدين نزوّد المحتوى ونركّز على التحويل.</p>
     <div class="timeline">
@@ -327,5 +439,24 @@
 </section>
 
 <footer>Media Buying & Content Proposal · by Nada Ayman · 2026</footer>
+
+<script>
+const ORDER=['about', 'strategy', 'funnel', 'role', 'videos', 'pillars', 'month3', 'ads', 'plan'], TITLES={about:"نقطة البداية",strategy:"الاستراتيجية",funnel:"رحلة العميل",role:"دوري كميديا باير",videos:"الشهر الأول",pillars:"الشهر التاني",month3:"الشهر التالت",ads:"المنصات والميزانية",plan:"الخطة الزمنية"};
+ORDER.forEach((id,i)=>{
+  const w=document.querySelector('#'+id+' .wrap'), p=document.createElement('div'); p.className='pager';
+  p.innerHTML=(i>0?`<button data-go="${ORDER[i-1]}">→ ${TITLES[ORDER[i-1]]}</button>`:'<span></span>')+
+              (i<ORDER.length-1?`<button data-go="${ORDER[i+1]}">${TITLES[ORDER[i+1]]} ←</button>`:'<span></span>');
+  w.appendChild(p);
+});
+function show(){
+  const id=(location.hash||'#home').slice(1), panel=ORDER.includes(id);
+  document.getElementById('home').classList.toggle('hidden',panel);
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.bar nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(panel?id:'home')));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b){location.hash=b.dataset.go;}});
+window.addEventListener('hashchange',show); show();
+</script>
 </body>
 </html>
